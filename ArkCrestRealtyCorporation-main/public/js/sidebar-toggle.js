@@ -76,7 +76,7 @@
     setTimeout(initSidebarToggle, 100);
     setTimeout(initSidebarToggle, 500);
     
-    // Mobile drawer behavior
+    // Mobile drawer behavior — matches the single 1024px breakpoint in dashboard.css
     function initMobileSidebar() {
         const sidebar = document.getElementById('sidebar');
         const backdrop = document.getElementById('sidebarBackdrop');
@@ -85,11 +85,13 @@
 
         function openDrawer() {
             sidebar.classList.add('mobile-open');
-            backdrop.classList.add('show');
+            backdrop.classList.add('active');
+            document.body.classList.add('drawer-open');
         }
         function closeDrawer() {
             sidebar.classList.remove('mobile-open');
-            backdrop.classList.remove('show');
+            backdrop.classList.remove('active');
+            document.body.classList.remove('drawer-open');
         }
 
         menuBtn.addEventListener('click', function(e) {
@@ -100,11 +102,18 @@
 
         backdrop.addEventListener('click', closeDrawer);
 
-        // Close drawer after tapping a nav link (mobile only)
+        // Close drawer after tapping a nav link (mobile/tablet only)
         sidebar.querySelectorAll('a').forEach(function(link) {
             link.addEventListener('click', function() {
-                if (window.innerWidth <= 768) closeDrawer();
+                if (window.innerWidth <= 1024) closeDrawer();
             });
+        });
+
+        // If the window is resized past the drawer breakpoint while open, reset state
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 1024 && sidebar.classList.contains('mobile-open')) {
+                closeDrawer();
+            }
         });
     }
 
